@@ -6,13 +6,103 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>MARTY’S Garage | Eksklusivt bilhotel i Odense</title>
+    <!-- SEO -->
 
-    <meta name="description" content="MARTY’s Garage tilbyder sikker opbevaring af klassiske biler, sportsvogne og specialbiler i Odense. Adgang 24/7/365, vaskeplads, pusleplads, bar og lounge.">
+    <title>Bilhotel Odense &amp; Fyn | MARTY’s Garage</title>
+
+    <meta name="description" content="Eksklusivt bilhotel i Odense med opbevaring af klassiske biler, veteranbiler og sportsvogne. Opvarmet garage, adgang 24/7/365, vaskeplads og lounge.">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://martysgarage.dk/">
 
     <!-- FAVICON -->
 
     <link rel="icon" type="image/png" href="images/favicon.png">
+
+    <!-- OPEN GRAPH -->
+
+    <meta property="og:type" content="website">
+
+    <meta property="og:locale" content="da_DK">
+
+    <meta property="og:site_name" content="MARTY’s Garage">
+
+    <meta property="og:title" content="Bilhotel Odense &amp; Fyn | MARTY’s Garage">
+
+    <meta property="og:description" content="Eksklusiv bilopbevaring i Odense. Opvarmet garage, vaskeplads, pusleplads og lounge med adgang 24/7/365 for lejere.">
+
+    <meta property="og:url" content="https://martysgarage.dk/">
+
+    <meta property="og:image" content="https://martysgarage.dk/images/martysgarage4.PNG">
+
+    <!-- STRUKTUREREDE VIRKSOMHEDSDATA -->
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "@id": "https://martysgarage.dk/#business",
+        "name": "MARTY’s Garage",
+        "legalName": "MARTY's Garage ApS",
+        "url": "https://martysgarage.dk/",
+        "logo": "https://martysgarage.dk/images/martysgaragelogo.png",
+        "image": [
+            "https://martysgarage.dk/images/martysgarage1.JPG",
+            "https://martysgarage.dk/images/martysgarage2.JPG",
+            "https://martysgarage.dk/images/martysgarage3.JPG",
+            "https://martysgarage.dk/images/martysgarage4.PNG"
+        ],
+        "description": "Eksklusivt bilhotel og opvarmet bilopbevaring i Odense for klassiske biler, veteranbiler, sportsvogne og specialbiler. Adgang 24/7/365 for lejere.",
+        "telephone": "+4523401412",
+        "email": "info@martys.dk",
+        "taxID": "45159094",
+        "priceRange": "2500 DKK pr. måned",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Kildemosevej 13",
+            "postalCode": "5000",
+            "addressLocality": "Odense C",
+            "addressCountry": "DK"
+        },
+        "areaServed": [
+            {
+                "@type": "City",
+                "name": "Odense"
+            },
+            {
+                "@type": "Place",
+                "name": "Fyn"
+            }
+        ],
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+4523401412",
+            "email": "info@martys.dk",
+            "contactType": "Kundeservice",
+            "availableLanguage": "Danish"
+        },
+        "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Bilopbevaring",
+            "itemListElement": [
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Fast garageplads hos MARTY’s Garage"
+                    },
+                    "priceSpecification": {
+                        "@type": "UnitPriceSpecification",
+                        "price": "2500",
+                        "priceCurrency": "DKK",
+                        "unitText": "måned"
+                    }
+                }
+            ]
+        }
+    }
+    </script>
 
     <style>
 
@@ -78,6 +168,10 @@
             margin-bottom: 20px;
         }
 
+        address {
+            font-style: normal;
+        }
+
         .eyebrow {
             display: block;
             text-transform: uppercase;
@@ -116,8 +210,6 @@
             border-bottom: 1px solid var(--border);
         }
 
-        /* ORIGINALT LOGO */
-
         .logo {
             display: block;
             flex-shrink: 0;
@@ -135,13 +227,14 @@
         nav {
             display: flex;
             align-items: center;
-            gap: 30px;
+            gap: 23px;
         }
 
         nav a {
             font-size: 13px;
             text-transform: uppercase;
             letter-spacing: 1px;
+            white-space: nowrap;
             transition: color 0.3s;
         }
 
@@ -170,11 +263,13 @@
             border: 1px solid var(--gold);
             background: var(--gold);
             color: var(--black);
+            font-family: inherit;
             font-size: 13px;
             font-weight: bold;
             text-transform: uppercase;
             letter-spacing: 1px;
             transition: background 0.3s, color 0.3s;
+            cursor: pointer;
         }
 
         .button:hover {
@@ -331,6 +426,25 @@
             flex-shrink: 0;
         }
 
+        /* MARTY'S */
+
+        .martys-section {
+            background: var(--dark);
+            padding: 90px 6%;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .martys-content {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .martys-content .button {
+            margin-top: 15px;
+        }
+
         /* PRISER */
 
         .price-card {
@@ -383,6 +497,24 @@
             margin-bottom: 0;
         }
 
+        /* PRESSE */
+
+        .press-preview {
+            max-width: 950px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .press-preview h3 {
+            font-family: Georgia, serif;
+            font-size: clamp(24px, 3vw, 36px);
+            margin-bottom: 25px;
+        }
+
+        .press-preview .button {
+            margin-top: 10px;
+        }
+
         /* KONTAKT */
 
         .contact {
@@ -395,21 +527,78 @@
             font-size: clamp(36px, 5vw, 60px);
         }
 
-        .contact-email {
-            display: block;
-            margin-top: 25px;
+        .contact-intro {
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            max-width: 1000px;
+            margin: 0 auto 50px;
+        }
+
+        .contact-box {
+            padding: 30px;
+            border-top: 1px solid var(--gold);
+        }
+
+        .contact-box h3 {
             color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .contact-box p,
+        .contact-box address {
+            color: var(--grey);
+            line-height: 2;
+        }
+
+        .contact-box a:not(.button):hover {
+            color: var(--gold);
+        }
+
+        .contact-box .button {
+            margin-top: 15px;
+        }
+
+        /* GOOGLE MAPS */
+
+        .map-container {
+            max-width: 1400px;
+            margin: 40px auto 0;
+            background: var(--black);
+            border: 1px solid var(--border);
+            min-height: 300px;
+        }
+
+        .map-placeholder {
+            padding: 65px 25px;
+            text-align: center;
+        }
+
+        .map-placeholder p {
+            max-width: 600px;
+            margin: 15px auto 25px;
+        }
+
+        .map-container iframe {
+            display: block;
+            width: 100%;
+            height: 450px;
+            border: 0;
         }
 
         /* FOOTER */
 
         footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 25px;
-            padding: 40px 6%;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            align-items: start;
+            gap: 35px;
+            padding: 55px 6%;
             border-top: 1px solid var(--border);
         }
 
@@ -418,31 +607,49 @@
             height: auto;
         }
 
-        footer p {
+        footer h3 {
+            font-size: 15px;
+            font-weight: normal;
+            color: var(--white);
+            margin-bottom: 15px;
+        }
+
+        footer p,
+        footer a,
+        footer address {
             font-size: 13px;
-            margin: 0;
+            color: var(--grey);
+            line-height: 1.9;
         }
 
         footer a:hover {
             color: var(--gold);
         }
 
-        /* MOBILVERSION */
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+        }
 
-        @media (max-width: 900px) {
+        .copyright {
+            text-align: center;
+            font-size: 12px;
+            color: var(--grey);
+            padding: 20px 6%;
+            border-top: 1px solid var(--border);
+        }
 
-            html {
-                scroll-padding-top: 120px;
-            }
+        /* TABLET OG MOBIL */
+
+        @media (max-width: 1100px) {
 
             header {
-                padding: 12px 5%;
                 flex-wrap: wrap;
+                padding: 12px 5%;
             }
 
             .logo img {
                 width: 145px;
-                height: auto;
             }
 
             .menu-toggle {
@@ -464,6 +671,13 @@
 
             nav a {
                 padding: 8px 0;
+            }
+        }
+
+        @media (max-width: 800px) {
+
+            html {
+                scroll-padding-top: 120px;
             }
 
             .hero {
@@ -519,23 +733,58 @@
                 padding-bottom: 60px;
             }
 
+            .martys-section {
+                padding: 60px 6%;
+            }
+
             .contact {
                 padding: 60px 6%;
             }
 
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .contact-box {
+                padding: 25px 10px;
+            }
+
+            .map-container iframe {
+                height: 350px;
+            }
+
             footer {
-                flex-direction: column;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            footer {
+                grid-template-columns: 1fr;
                 text-align: center;
+            }
+
+            footer .logo img {
+                margin: auto;
+            }
+
+            .button-group .button {
+                width: 100%;
             }
         }
 
         @media (prefers-reduced-motion: reduce) {
+
             html {
                 scroll-behavior: auto;
             }
         }
 
     </style>
+
 </head>
 
 <body>
@@ -544,10 +793,10 @@
 
     <header>
 
-        <a href="#" class="logo">
+        <a href="index.html" class="logo">
 
             <img src="images/martysgaragelogo.png"
-                 alt="MARTY’S Garage">
+                 alt="MARTY’S Garage – Bilhotel i Odense">
 
         </a>
 
@@ -568,7 +817,13 @@
 
             <a href="#historien">Historien</a>
 
-            <a href="#kontakt" class="button">Book en plads</a>
+            <a href="presse.html">Presse</a>
+
+            <a href="#kontakt">Kontakt os</a>
+
+            <a href="#kontakt" class="button">
+                Book en plads
+            </a>
 
         </nav>
 
@@ -591,8 +846,9 @@
                 </h1>
 
                 <p>
-                    Sikker opbevaring af klassiske og specielle biler i Odense,
-                    med adgang døgnet rundt, året rundt.
+                    Eksklusivt bilhotel i Odense. Sikker opbevaring af
+                    klassiske og specielle biler med adgang døgnet rundt,
+                    året rundt.
                 </p>
 
                 <div class="button-group">
@@ -616,18 +872,27 @@
         <section class="highlights">
 
             <div class="highlight">
+
                 <strong>24/7/365</strong>
+
                 <span>Din egen adgang</span>
+
             </div>
 
             <div class="highlight">
+
                 <strong>Gulvvarme</strong>
+
                 <span>Hele året</span>
+
             </div>
 
             <div class="highlight">
+
                 <strong>Odense</strong>
+
                 <span>Eksklusivt bilhotel</span>
+
             </div>
 
         </section>
@@ -643,9 +908,10 @@
                 <h2>Et sted til biler, der betyder noget.</h2>
 
                 <p>
-                    Du har en bil, der betyder noget for dig. Måske en klassiker,
-                    du har brugt år på at finde. Måske en sportsvogn,
-                    der kun kommer ud, når vejret er til det.
+                    Du har en bil, der betyder noget for dig.
+                    Måske en klassiker, du har brugt år på at finde.
+                    Måske en sportsvogn, der kun kommer ud,
+                    når vejret er til det.
                 </p>
 
                 <p>
@@ -660,10 +926,17 @@
                     Når lysten melder sig, kommer du bare forbi og henter den.
                 </p>
 
+                <p>
+                    MARTY’s Garage tilbyder eksklusiv bilopbevaring i Odense
+                    for klassiske biler, veteranbiler, sportsvogne og specialbiler.
+                    Uanset om du søger vinteropbevaring eller en fast garageplads
+                    året rundt, har vi skabt optimale rammer for din bil.
+                </p>
+
             </div>
 
             <img src="images/martysgarage3.JPG"
-                 alt="Mercedes AMG sportsvogn i MARTY’s Garage i Odense"
+                 alt="Opbevaring af Mercedes AMG sportsvogn hos MARTY’s Garage i Odense"
                  loading="lazy">
 
         </section>
@@ -681,7 +954,8 @@
                 <p>
                     Du har selv adgang til din bil, også tidligt søndag morgen,
                     sent en sommeraften og juleaftensdag.
-                    Der er ingen åbningstider og ingen aftaler, der skal laves først.
+                    Der er ingen åbningstider og ingen aftaler,
+                    der skal laves først.
                 </p>
 
                 <div class="three-columns">
@@ -730,7 +1004,7 @@
 
             <img src="images/martysgarage1.JPG"
                  class="full-image"
-                 alt="Arrangement og fællesskab i MARTY’s Garage"
+                 alt="Faciliteter og fællesskab hos MARTY’s Garage i Odense"
                  loading="lazy">
 
             <div class="three-columns">
@@ -784,7 +1058,7 @@
             <div class="container split">
 
                 <img src="images/martysgarage2.JPG"
-                     alt="Mercedes AMG GT R hos MARTY’s Garage"
+                     alt="Eksklusivt bilhotel for sportsvogne og specialbiler på Fyn"
                      loading="lazy">
 
                 <div>
@@ -907,7 +1181,7 @@
                 </div>
 
                 <img src="images/martysgarage4.PNG"
-                     alt="Klassisk Corvette hos MARTY’s Garage i Odense"
+                     alt="Klassisk Corvette opbevaret hos MARTY’s Garage i Odense"
                      loading="lazy">
 
             </div>
@@ -935,7 +1209,74 @@
                     Martin Lund Hansen
                 </p>
 
-                <span class="eyebrow">MARTY’S GARAGE</span>
+                <span class="eyebrow">
+                    MARTY’S GARAGE
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- MARTY'S -->
+
+        <section class="martys-section">
+
+            <div class="martys-content">
+
+                <h2>Under samme tag som MARTY’s</h2>
+
+                <p>
+                    MARTY’s Garage er en del af et større univers,
+                    hvor passionen for biler, eksklusive omgivelser
+                    og gode oplevelser mødes.
+                </p>
+
+                <p>
+                    Under samme tag finder du MARTY’s – et eksklusivt sted
+                    i Odense, hvor rammerne er skabt til særlige arrangementer,
+                    møder og oplevelser.
+                </p>
+
+                <a href="https://martys.dk/"
+                   class="button button-outline"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Besøg MARTY’s ↗
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- PRESSE -->
+
+        <section class="container">
+
+            <div class="press-preview">
+
+                <span class="eyebrow">
+                    Presseomtale
+                </span>
+
+                <h2>MARTY’s Garage i medierne</h2>
+
+                <h3>
+                    Martin og Mie har skabt eksklusivt sted på Fyn:
+                    Her er luksusbiler og vilde lokaler
+                </h3>
+
+                <p>
+                    Fyens Stiftstidende
+                </p>
+
+                <a href="presse.html"
+                   class="button button-outline">
+
+                    Se presseomtale
+
+                </a>
 
             </div>
 
@@ -945,21 +1286,117 @@
 
         <section id="kontakt" class="contact">
 
-            <h2>Book en plads</h2>
+            <h2>Kontakt os</h2>
 
-            <p>
-                Kontakt os for at høre om ledige pladser
-                eller aftale en fremvisning af MARTY’s Garage.
-            </p>
+            <div class="contact-intro">
 
-            <a href="mailto:info@martys.dk?subject=Forespørgsel%20om%20garageplads"
-               class="button">
-                Send en forespørgsel
-            </a>
+                <p>
+                    Ønsker du at høre mere om MARTY’s Garage,
+                    ledige garagepladser eller aftale en personlig fremvisning,
+                    er du velkommen til at kontakte os.
+                </p>
 
-            <a href="mailto:info@martys.dk" class="contact-email">
-                info@martys.dk
-            </a>
+            </div>
+
+            <div class="contact-grid">
+
+                <div class="contact-box">
+
+                    <h3>Kontaktperson</h3>
+
+                    <p>
+
+                        Martin Lund Hansen
+
+                        <br>
+
+                        <a href="tel:+4523401412">
+                            +45 23 40 14 12
+                        </a>
+
+                        <br>
+
+                        <a href="mailto:info@martys.dk">
+                            info@martys.dk
+                        </a>
+
+                    </p>
+
+                    <a href="mailto:info@martys.dk?subject=Forespørgsel%20om%20garageplads"
+                       class="button">
+
+                        Book en plads
+
+                    </a>
+
+                </div>
+
+                <div class="contact-box">
+
+                    <h3>Find os</h3>
+
+                    <address>
+
+                        MARTY’s Garage ApS
+
+                        <br>
+
+                        Kildemosevej 13
+
+                        <br>
+
+                        5000 Odense C
+
+                        <br>
+
+                        CVR: 45159094
+
+                    </address>
+
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Kildemosevej+13%2C+5000+Odense+C%2C+Danmark"
+                       class="button button-outline"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Find vej ↗
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- GOOGLE MAPS -->
+
+            <div class="map-container" id="google-map">
+
+                <div class="map-placeholder">
+
+                    <h3>Find MARTY’s Garage på kortet</h3>
+
+                    <p>
+
+                        Kildemosevej 13, 5000 Odense C.
+
+                        <br>
+
+                        Klik nedenfor for at indlæse det interaktive
+                        kort fra Google Maps.
+
+                    </p>
+
+                    <button class="button"
+                            type="button"
+                            id="load-map"
+                            aria-controls="google-map">
+
+                        Vis Google Maps
+
+                    </button>
+
+                </div>
+
+            </div>
 
         </section>
 
@@ -969,34 +1406,104 @@
 
     <footer>
 
-        <a href="#" class="logo">
+        <div>
 
-            <img src="images/martysgaragelogo.png"
-                 alt="MARTY’S Garage">
+            <a href="index.html" class="logo">
 
-        </a>
+                <img src="images/martysgaragelogo.png"
+                     alt="MARTY’S Garage">
 
-        <p>
-            Eksklusivt bilhotel i Odense
-        </p>
-
-        <p>
-
-            <a href="mailto:info@martys.dk">
-                info@martys.dk
             </a>
 
-        </p>
+        </div>
 
-        <p>
-            © <span id="year"></span> MARTY’s Garage
-        </p>
+        <div>
+
+            <h3>MARTY’s Garage ApS</h3>
+
+            <address>
+
+                Kildemosevej 13
+
+                <br>
+
+                5000 Odense C
+
+                <br>
+
+                CVR: 45159094
+
+            </address>
+
+        </div>
+
+        <div>
+
+            <h3>Kontakt</h3>
+
+            <p>
+
+                Martin Lund Hansen
+
+                <br>
+
+                <a href="tel:+4523401412">
+                    +45 23 40 14 12
+                </a>
+
+                <br>
+
+                <a href="mailto:info@martys.dk">
+                    info@martys.dk
+                </a>
+
+            </p>
+
+        </div>
+
+        <div>
+
+            <h3>Information</h3>
+
+            <div class="footer-links">
+
+                <a href="#koncept">Konceptet</a>
+
+                <a href="#faciliteter">Faciliteter</a>
+
+                <a href="#priser">Priser</a>
+
+                <a href="#historien">Historien</a>
+
+                <a href="presse.html">Presse</a>
+
+                <a href="#kontakt">Kontakt os</a>
+
+                <a href="https://martys.dk/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Besøg MARTY’s ↗
+
+                </a>
+
+            </div>
+
+        </div>
 
     </footer>
+
+    <div class="copyright">
+
+        © <span id="year"></span> MARTY’s Garage ApS
+
+    </div>
 
     <!-- JAVASCRIPT -->
 
     <script>
+
+        /* MOBILMENU */
 
         const menuToggle = document.querySelector(".menu-toggle");
         const navigation = document.querySelector("#navigation");
@@ -1025,8 +1532,35 @@
 
         });
 
+        /* COPYRIGHT */
+
         document.getElementById("year").textContent =
             new Date().getFullYear();
+
+        /* GOOGLE MAPS */
+
+        document.getElementById("load-map").addEventListener("click", function () {
+
+            const mapContainer = document.getElementById("google-map");
+
+            const iframe = document.createElement("iframe");
+
+            iframe.src =
+                "https://maps.google.com/maps?q=Kildemosevej%2013%2C%205000%20Odense%20C%2C%20Danmark&z=15&output=embed";
+
+            iframe.title = "MARTY’s Garage – Kildemosevej 13, Odense C";
+
+            iframe.loading = "lazy";
+
+            iframe.referrerPolicy = "no-referrer-when-downgrade";
+
+            iframe.setAttribute("allowfullscreen", "");
+
+            mapContainer.replaceChildren(iframe);
+
+            iframe.focus();
+
+        });
 
     </script>
 
