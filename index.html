@@ -2,12 +2,17 @@
 <html lang="da">
 
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>MARTY’S Garage | Eksklusivt bilhotel i Odense</title>
 
     <meta name="description" content="MARTY’s Garage tilbyder sikker opbevaring af klassiske biler, sportsvogne og specialbiler i Odense. Adgang 24/7/365, vaskeplads, pusleplads, bar og lounge.">
+
+    <!-- FAVICON -->
+
+    <link rel="icon" type="image/png" href="images/favicon.png">
 
     <style>
 
@@ -28,7 +33,7 @@
 
         html {
             scroll-behavior: smooth;
-            scroll-padding-top: 100px;
+            scroll-padding-top: 145px;
         }
 
         body {
@@ -107,25 +112,25 @@
             align-items: center;
             gap: 25px;
             background: rgba(17, 18, 17, 0.97);
-            padding: 20px 6%;
+            padding: 15px 6%;
             border-bottom: 1px solid var(--border);
         }
 
+        /* ORIGINALT LOGO */
+
         .logo {
-            text-align: center;
-            font-weight: bold;
-            font-size: 27px;
-            letter-spacing: 2px;
-            line-height: 1;
-            white-space: nowrap;
+            display: block;
+            flex-shrink: 0;
         }
 
-        .logo span {
+        .logo img {
             display: block;
-            font-size: 12px;
-            letter-spacing: 7px;
-            margin-top: 9px;
+            width: 180px;
+            height: auto;
+            object-fit: contain;
         }
+
+        /* NAVIGATION */
 
         nav {
             display: flex;
@@ -408,6 +413,11 @@
             border-top: 1px solid var(--border);
         }
 
+        footer .logo img {
+            width: 160px;
+            height: auto;
+        }
+
         footer p {
             font-size: 13px;
             margin: 0;
@@ -421,13 +431,18 @@
 
         @media (max-width: 900px) {
 
+            html {
+                scroll-padding-top: 120px;
+            }
+
             header {
-                padding: 18px 5%;
+                padding: 12px 5%;
                 flex-wrap: wrap;
             }
 
-            .logo {
-                font-size: 23px;
+            .logo img {
+                width: 145px;
+                height: auto;
             }
 
             .menu-toggle {
@@ -530,8 +545,10 @@
     <header>
 
         <a href="#" class="logo">
-            MARTY’S
-            <span>GARAGE</span>
+
+            <img src="images/martysgaragelogo.png"
+                 alt="MARTY’S Garage">
+
         </a>
 
         <button class="menu-toggle"
@@ -542,11 +559,17 @@
         </button>
 
         <nav id="navigation">
+
             <a href="#koncept">Konceptet</a>
+
             <a href="#faciliteter">Faciliteter</a>
+
             <a href="#priser">Priser</a>
+
             <a href="#historien">Historien</a>
+
             <a href="#kontakt" class="button">Book en plads</a>
+
         </nav>
 
     </header>
@@ -664,27 +687,33 @@
                 <div class="three-columns">
 
                     <div class="column">
+
                         <h3>Kom når du vil.</h3>
 
                         <p>
                             Du har din egen adgang til garagen.
                         </p>
+
                     </div>
 
                     <div class="column">
+
                         <h3>Hent bilen.</h3>
 
                         <p>
                             Den står klar, hvor du parkerede den.
                         </p>
+
                     </div>
 
                     <div class="column">
+
                         <h3>Kør en tur.</h3>
 
                         <p>
                             Sæt den tilbage, når du er færdig.
                         </p>
+
                     </div>
 
                 </div>
@@ -941,8 +970,10 @@
     <footer>
 
         <a href="#" class="logo">
-            MARTY’S
-            <span>GARAGE</span>
+
+            <img src="images/martysgaragelogo.png"
+                 alt="MARTY’S Garage">
+
         </a>
 
         <p>
@@ -950,9 +981,11 @@
         </p>
 
         <p>
+
             <a href="mailto:info@martys.dk">
                 info@martys.dk
             </a>
+
         </p>
 
         <p>
