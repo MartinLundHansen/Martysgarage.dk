@@ -1,11 +1,1001 @@
 <!DOCTYPE html>
 <html lang="da">
+
 <head>
-<meta charset="utf-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hello World</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MARTY’S Garage | Eksklusivt bilhotel i Odense</title>
+
+    <meta name="description" content="MARTY’s Garage tilbyder sikker opbevaring af klassiske biler, sportsvogne og specialbiler i Odense. Adgang 24/7/365, vaskeplads, pusleplads, bar og lounge.">
+
+    <style>
+
+        :root {
+            --black: #111211;
+            --dark: #1b1c1b;
+            --white: #f5f2eb;
+            --grey: #c0beb8;
+            --gold: #c9ae80;
+            --border: #393934;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        h1, h2 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-weight: normal;
+            line-height: 1.12;
+        }
+
+        h2 {
+            font-size: clamp(32px, 4vw, 56px);
+            margin-bottom: 25px;
+        }
+
+        h3 {
+            font-size: 23px;
+            font-weight: 400;
+            line-height: 1.4;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: var(--grey);
+            margin-bottom: 20px;
+        }
+
+        .eyebrow {
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 12px;
+            color: var(--gold);
+            margin-bottom: 18px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: auto;
+            padding: 95px 6%;
+        }
+
+        .dark-section {
+            background: var(--dark);
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        /* HEADER */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            background: rgba(17, 18, 17, 0.97);
+            padding: 20px 6%;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            text-align: center;
+            font-weight: bold;
+            font-size: 27px;
+            letter-spacing: 2px;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            display: block;
+            font-size: 12px;
+            letter-spacing: 7px;
+            margin-top: 9px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        nav a {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        .menu-toggle {
+            display: none;
+            color: var(--white);
+            background: transparent;
+            border: 1px solid var(--border);
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        /* KNAPPER */
+
+        .button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 50px;
+            padding: 14px 28px;
+            border: 1px solid var(--gold);
+            background: var(--gold);
+            color: var(--black);
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .button:hover {
+            background: #e2c99e;
+            color: var(--black);
+        }
+
+        .button-outline {
+            background: transparent;
+            border-color: rgba(255,255,255,0.6);
+            color: var(--white);
+        }
+
+        .button-outline:hover {
+            background: rgba(255,255,255,0.12);
+            color: var(--white);
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        /* FORSIDE */
+
+        .hero {
+            position: relative;
+            min-height: 85vh;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(0,0,0,0.72) 0%,
+                    rgba(0,0,0,0.22) 65%,
+                    rgba(0,0,0,0.05) 100%
+                ),
+                linear-gradient(
+                    0deg,
+                    rgba(17,18,17,0.95),
+                    transparent 60%
+                ),
+                url("martysgarage4.webp");
+
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            padding: 80px 7%;
+        }
+
+        .hero-content {
+            max-width: 760px;
+        }
+
+        .hero h1 {
+            font-size: clamp(44px, 6vw, 85px);
+            margin-bottom: 25px;
+        }
+
+        .hero p {
+            font-size: 19px;
+            max-width: 600px;
+            color: #eeeeee;
+        }
+
+        /* NØGLEINFORMATION */
+
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            padding: 30px 6%;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .highlight {
+            padding: 15px 10px;
+        }
+
+        .highlight:not(:last-child) {
+            border-right: 1px solid var(--border);
+        }
+
+        .highlight strong {
+            display: block;
+            color: var(--gold);
+            font-family: Georgia, serif;
+            font-size: 33px;
+            font-weight: normal;
+        }
+
+        .highlight span {
+            color: var(--grey);
+            font-size: 13px;
+        }
+
+        /* TEKST OG BILLEDER */
+
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 75px;
+        }
+
+        .split img {
+            min-height: 420px;
+            height: 100%;
+            max-height: 520px;
+        }
+
+        .full-image {
+            width: 100%;
+            max-height: 520px;
+            object-fit: cover;
+            margin: 35px 0;
+        }
+
+        /* TRE KOLONNER */
+
+        .three-columns {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            margin-top: 40px;
+        }
+
+        .column {
+            padding-top: 25px;
+            border-top: 1px solid var(--gold);
+        }
+
+        /* LISTER */
+
+        .checklist {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .checklist li {
+            display: flex;
+            gap: 14px;
+            padding: 13px 0;
+            border-bottom: 1px solid var(--border);
+            color: var(--grey);
+        }
+
+        .checklist li::before {
+            content: "✓";
+            color: var(--gold);
+            flex-shrink: 0;
+        }
+
+        /* PRISER */
+
+        .price-card {
+            max-width: 650px;
+            margin: 45px auto 0;
+            padding: 50px;
+            background: var(--dark);
+            border: 1px solid var(--gold);
+        }
+
+        .price {
+            text-align: center;
+            color: var(--gold);
+            font-family: Georgia, serif;
+            font-size: clamp(48px, 7vw, 80px);
+            line-height: 1.2;
+        }
+
+        .price-period {
+            text-align: center;
+            color: var(--grey);
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        .price-card .button {
+            width: 100%;
+            margin-top: 25px;
+        }
+
+        .price-note {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        /* HISTORIEN */
+
+        .story-ending {
+            max-width: 800px;
+            margin: auto;
+            padding: 0 6% 90px;
+        }
+
+        .signature {
+            color: var(--white);
+            font-family: Georgia, serif;
+            font-size: 24px;
+            margin-top: 30px;
+            margin-bottom: 0;
+        }
+
+        /* KONTAKT */
+
+        .contact {
+            background: #25241f;
+            text-align: center;
+            padding: 90px 6%;
+        }
+
+        .contact h2 {
+            font-size: clamp(36px, 5vw, 60px);
+        }
+
+        .contact-email {
+            display: block;
+            margin-top: 25px;
+            color: var(--gold);
+        }
+
+        /* FOOTER */
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 40px 6%;
+            border-top: 1px solid var(--border);
+        }
+
+        footer p {
+            font-size: 13px;
+            margin: 0;
+        }
+
+        footer a:hover {
+            color: var(--gold);
+        }
+
+        /* MOBILVERSION */
+
+        @media (max-width: 900px) {
+
+            header {
+                padding: 18px 5%;
+                flex-wrap: wrap;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                width: 100%;
+                gap: 15px;
+                padding: 15px 0;
+            }
+
+            nav.open {
+                display: flex;
+            }
+
+            nav a {
+                padding: 8px 0;
+            }
+
+            .hero {
+                min-height: 80vh;
+                padding: 70px 6% 45px;
+                background-position: 60% center;
+            }
+
+            .hero h1 {
+                font-size: clamp(38px, 8vw, 60px);
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .container {
+                padding: 60px 6%;
+            }
+
+            .split {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .split img {
+                min-height: auto;
+                height: auto;
+            }
+
+            .three-columns {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .highlights {
+                padding: 15px 2%;
+            }
+
+            .highlight strong {
+                font-size: 21px;
+            }
+
+            .highlight span {
+                font-size: 11px;
+            }
+
+            .price-card {
+                padding: 30px 22px;
+            }
+
+            .story-ending {
+                padding-bottom: 60px;
+            }
+
+            .contact {
+                padding: 60px 6%;
+            }
+
+            footer {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+    </style>
 </head>
+
 <body>
-<h1>Hello World</h1>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <a href="#" class="logo">
+            MARTY’S
+            <span>GARAGE</span>
+        </a>
+
+        <button class="menu-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="navigation">
+            MENU ☰
+        </button>
+
+        <nav id="navigation">
+            <a href="#koncept">Konceptet</a>
+            <a href="#faciliteter">Faciliteter</a>
+            <a href="#priser">Priser</a>
+            <a href="#historien">Historien</a>
+            <a href="#kontakt" class="button">Book en plads</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- FORSIDE -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    MARTY’S GARAGE · ODENSE
+                </span>
+
+                <h1>
+                    Din bil har fortjent et bedre sted end vejkanten.
+                </h1>
+
+                <p>
+                    Sikker opbevaring af klassiske og specielle biler i Odense,
+                    med adgang døgnet rundt, året rundt.
+                </p>
+
+                <div class="button-group">
+
+                    <a href="#kontakt" class="button">
+                        Book en plads
+                    </a>
+
+                    <a href="#faciliteter" class="button button-outline">
+                        Se faciliteterne
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- NØGLEINFORMATION -->
+
+        <section class="highlights">
+
+            <div class="highlight">
+                <strong>24/7/365</strong>
+                <span>Din egen adgang</span>
+            </div>
+
+            <div class="highlight">
+                <strong>Gulvvarme</strong>
+                <span>Hele året</span>
+            </div>
+
+            <div class="highlight">
+                <strong>Odense</strong>
+                <span>Eksklusivt bilhotel</span>
+            </div>
+
+        </section>
+
+        <!-- KONCEPTET -->
+
+        <section id="koncept" class="container split">
+
+            <div>
+
+                <span class="eyebrow">Konceptet</span>
+
+                <h2>Et sted til biler, der betyder noget.</h2>
+
+                <p>
+                    Du har en bil, der betyder noget for dig. Måske en klassiker,
+                    du har brugt år på at finde. Måske en sportsvogn,
+                    der kun kommer ud, når vejret er til det.
+                </p>
+
+                <p>
+                    Det er bare ikke altid let at finde plads til den derhjemme,
+                    og vejen er ikke stedet for en bil, man holder af.
+                </p>
+
+                <p>
+                    Det er derfor, vi har lavet MARTY’s Garage.
+                    Her står din bil tørt, trygt og under tag,
+                    mens hverdagen går sin gang.
+                    Når lysten melder sig, kommer du bare forbi og henter den.
+                </p>
+
+            </div>
+
+            <img src="martysgarage3.webp"
+                 alt="Mercedes AMG sportsvogn i MARTY’s Garage i Odense"
+                 loading="lazy">
+
+        </section>
+
+        <!-- ADGANG -->
+
+        <section class="dark-section">
+
+            <div class="container">
+
+                <span class="eyebrow">Adgang 24/7/365</span>
+
+                <h2>Din bil, når det passer dig</h2>
+
+                <p>
+                    Du har selv adgang til din bil, også tidligt søndag morgen,
+                    sent en sommeraften og juleaftensdag.
+                    Der er ingen åbningstider og ingen aftaler, der skal laves først.
+                </p>
+
+                <div class="three-columns">
+
+                    <div class="column">
+                        <h3>Kom når du vil.</h3>
+
+                        <p>
+                            Du har din egen adgang til garagen.
+                        </p>
+                    </div>
+
+                    <div class="column">
+                        <h3>Hent bilen.</h3>
+
+                        <p>
+                            Den står klar, hvor du parkerede den.
+                        </p>
+                    </div>
+
+                    <div class="column">
+                        <h3>Kør en tur.</h3>
+
+                        <p>
+                            Sæt den tilbage, når du er færdig.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FACILITETER -->
+
+        <section id="faciliteter" class="container">
+
+            <h2>Faciliteter</h2>
+
+            <img src="martysgarage1.webp"
+                 class="full-image"
+                 alt="Arrangement og fællesskab i MARTY’s Garage"
+                 loading="lazy">
+
+            <div class="three-columns">
+
+                <div class="column">
+
+                    <h3>Udendørs vaskeplads</h3>
+
+                    <p>
+                        Giv bilen en omgang, inden du kører,
+                        eller skyl vejsnavset af, når du kommer hjem.
+                        Den kommer tilbage på plads i samme stand,
+                        som den kørte ud.
+                    </p>
+
+                </div>
+
+                <div class="column">
+
+                    <h3>Indendørs pusleplads</h3>
+
+                    <p>
+                        Her er plads til de små projekter:
+                        et olieskift, en ny detalje eller bare en eftermiddag
+                        med en klud og en dåse voks.
+                        Du skruer i tørvejr og godt lys.
+                    </p>
+
+                </div>
+
+                <div class="column">
+
+                    <h3>Bar og lounge</h3>
+
+                    <p>
+                        Fordi biler handler om mere end at køre.
+                        Slå dig ned, få en kop kaffe eller en kold drik,
+                        og snak bil med andre, der deler interessen.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MÅLGRUPPE -->
+
+        <section class="dark-section">
+
+            <div class="container split">
+
+                <img src="martysgarage2.JPG"
+                     alt="Mercedes AMG GT R hos MARTY’s Garage"
+                     loading="lazy">
+
+                <div>
+
+                    <h2>Er MARTY’s Garage noget for dig?</h2>
+
+                    <p>
+                        Garagen er lavet til dig, der bor i eller omkring Odense og:
+                    </p>
+
+                    <ul class="checklist">
+
+                        <li>
+                            Har en klassisk, speciel eller bare rigtig lækker bil.
+                        </li>
+
+                        <li>
+                            Ikke har plads til den i egen garage eller carport.
+                        </li>
+
+                        <li>
+                            Ikke vil have den til at holde på vejen i hverdagene.
+                        </li>
+
+                        <li>
+                            Vil vide, at bilen står sikkert, når du ikke bruger den.
+                        </li>
+
+                        <li>
+                            Gerne vil være en del af et miljø med andre bilentusiaster.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PRISER -->
+
+        <section id="priser" class="container">
+
+            <div class="center">
+
+                <span class="eyebrow">Priser</span>
+
+                <h2>Én plads. Én pris. Alt inklusive.</h2>
+
+            </div>
+
+            <div class="price-card">
+
+                <div class="price">2.500 kr.</div>
+
+                <div class="price-period">pr. måned</div>
+
+                <ul class="checklist">
+
+                    <li>Fast plads under tag til din bil</li>
+
+                    <li>Adgang 24/7/365</li>
+
+                    <li>Fri brug af den udendørs vaskeplads</li>
+
+                    <li>Adgang til den indendørs pusleplads</li>
+
+                    <li>Adgang til bar og lounge</li>
+
+                </ul>
+
+                <p class="price-note">
+                    Du betaler ét fast beløb hver måned,
+                    uden skjulte gebyrer.
+                </p>
+
+                <a href="#kontakt" class="button">
+                    Book en plads
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- HISTORIEN -->
+
+        <section id="historien" class="dark-section">
+
+            <div class="container split">
+
+                <div>
+
+                    <span class="eyebrow">
+                        Historien bag MARTY’s Garage
+                    </span>
+
+                    <h2>Født af en passion for biler</h2>
+
+                    <p>
+                        Mit navn er Martin Lund Hansen,
+                        og jeg har altid haft en svaghed for spændende biler.
+                        Jeg tænker på biler med sjæl, historie og en lyd,
+                        man kan kende med lukkede øjne.
+                    </p>
+
+                    <p>
+                        Jeg manglede selv et ordentligt sted til mine egne biler.
+                        Samtidig savnede jeg nogen at dele interessen med.
+                        Det er sjovere at nørde bil,
+                        når der står en anden ved siden af og nikker anerkendende.
+                    </p>
+
+                    <p>
+                        Sådan opstod MARTY’s Garage.
+                        Det er ikke bare en opbevaringshal,
+                        men et sted for os, der holder af biler.
+                    </p>
+
+                </div>
+
+                <img src="martysgarage4.webp"
+                     alt="Klassisk Corvette hos MARTY’s Garage i Odense"
+                     loading="lazy">
+
+            </div>
+
+            <div class="story-ending">
+
+                <h2>Et sted, hvor man kan gå rundt i strømper</h2>
+
+                <p>
+                    Der er gulvvarme i hele garagen.
+                    Du kan altså smide skoene, gå rundt i strømper
+                    og nusse om din bil i ro og mag, også midt i januar.
+                </p>
+
+                <p>
+                    Bagefter kan du sætte dig i loungen med en kop kaffe
+                    og snakke med andre, der deler passionen.
+                </p>
+
+                <p>
+                    Velkommen indenfor. Tag gerne skoene af.
+                </p>
+
+                <p class="signature">
+                    Martin Lund Hansen
+                </p>
+
+                <span class="eyebrow">MARTY’S GARAGE</span>
+
+            </div>
+
+        </section>
+
+        <!-- KONTAKT -->
+
+        <section id="kontakt" class="contact">
+
+            <h2>Book en plads</h2>
+
+            <p>
+                Kontakt os for at høre om ledige pladser
+                eller aftale en fremvisning af MARTY’s Garage.
+            </p>
+
+            <a href="mailto:info@martys.dk?subject=Forespørgsel%20om%20garageplads"
+               class="button">
+                Send en forespørgsel
+            </a>
+
+            <a href="mailto:info@martys.dk" class="contact-email">
+                info@martys.dk
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <a href="#" class="logo">
+            MARTY’S
+            <span>GARAGE</span>
+        </a>
+
+        <p>
+            Eksklusivt bilhotel i Odense
+        </p>
+
+        <p>
+            <a href="mailto:info@martys.dk">
+                info@martys.dk
+            </a>
+        </p>
+
+        <p>
+            © <span id="year"></span> MARTY’s Garage
+        </p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const menuToggle = document.querySelector(".menu-toggle");
+        const navigation = document.querySelector("#navigation");
+
+        menuToggle.addEventListener("click", function () {
+
+            const isOpen = navigation.classList.toggle("open");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+
+            menuToggle.textContent = isOpen ? "LUK ✕" : "MENU ☰";
+
+        });
+
+        document.querySelectorAll("nav a").forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                navigation.classList.remove("open");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+                menuToggle.textContent = "MENU ☰";
+
+            });
+
+        });
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
+
 </body>
 </html>
