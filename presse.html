@@ -6,19 +6,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- SIKKERHED: kun egne filer og Google Maps må indlæses -->
+
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src https://maps.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
     <title>Presse | MARTY’s Garage – Eksklusivt bilhotel i Odense</title>
 
     <meta name="description" content="Læs presseomtale af MARTY’s Garage og MARTY’s i Odense. Et eksklusivt univers for bilentusiaster, luksusbiler og særlige oplevelser.">
 
     <link rel="canonical" href="https://martysgarage.dk/presse.html">
 
-    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+    <!-- HENT FORSIDEBILLEDET TIDLIGT -->
+
+    <link rel="preload" as="image" type="image/webp" href="images/martysgarage4-1000.webp" media="(max-width: 800px)" fetchpriority="high">
+    <link rel="preload" as="image" type="image/webp" href="images/martysgarage4-1536.webp" media="(min-width: 800.02px)" fetchpriority="high">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Presse | MARTY’s Garage">
     <meta property="og:description" content="Læs presseomtale af MARTY’s Garage i Odense.">
     <meta property="og:url" content="https://martysgarage.dk/presse.html">
-    <meta property="og:image" content="https://martysgarage.dk/images/martysgarage4.PNG">
+    <meta property="og:image" content="https://martysgarage.dk/images/martysgarage-deling.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
 
     <style>
 
@@ -57,6 +71,7 @@
         img {
             display: block;
             width: 100%;
+            height: auto;
         }
 
         h1, h2 {
@@ -183,7 +198,7 @@
                     rgba(0,0,0,0.55),
                     rgba(0,0,0,0.75)
                 ),
-                url("images/martysgarage4.PNG");
+                url("images/martysgarage4-1536.webp");
 
             background-size: cover;
             background-position: center 45%;
@@ -375,6 +390,12 @@
         @media (max-width: 800px) {
 
             .press-hero {
+                background-image:
+                    linear-gradient(
+                        rgba(0,0,0,0.55),
+                        rgba(0,0,0,0.75)
+                    ),
+                    url("images/martysgarage4-1000.webp");
                 min-height: 35vh;
             }
 
@@ -448,7 +469,8 @@
 
         <a href="index.html" class="logo">
 
-            <img src="images/martysgaragelogo.png"
+            <img src="images/martysgaragelogo-480.webp"
+                 width="480" height="330"
                  alt="MARTY’S Garage">
 
         </a>
@@ -460,7 +482,7 @@
             MENU ☰
         </button>
 
-        <nav id="navigation">
+        <nav id="navigation" aria-label="Hovedmenu">
 
             <a href="index.html#koncept">Konceptet</a>
 
@@ -521,7 +543,10 @@
 
             <article class="press-card">
 
-                <img src="images/martysgarage1.JPG"
+                <img src="images/martysgarage1-1400.webp"
+                     srcset="images/martysgarage1-800.webp 800w, images/martysgarage1-1400.webp 1400w, images/martysgarage1-2048.webp 2048w"
+                     sizes="(max-width: 800px) 88vw, 925px"
+                     width="2048" height="1152"
                      class="press-image"
                      alt="MARTY’s Garage i Odense"
                      loading="lazy">
@@ -605,7 +630,9 @@
 
             <a href="index.html" class="logo">
 
-                <img src="images/martysgaragelogo.png"
+                <img src="images/martysgaragelogo-480.webp"
+                     width="480" height="330"
+                     loading="lazy"
                      alt="MARTY’S Garage">
 
             </a>
@@ -688,45 +715,13 @@
 
     <div class="copyright">
 
-        © <span id="year"></span> MARTY’s Garage ApS
+        © <span id="year">2026</span> MARTY’s Garage ApS
 
     </div>
 
     <!-- JAVASCRIPT -->
 
-    <script>
-
-        const menuToggle = document.querySelector(".menu-toggle");
-        const navigation = document.querySelector("#navigation");
-
-        menuToggle.addEventListener("click", function () {
-
-            const isOpen = navigation.classList.toggle("open");
-
-            menuToggle.setAttribute("aria-expanded", isOpen);
-
-            menuToggle.textContent = isOpen ? "LUK ✕" : "MENU ☰";
-
-        });
-
-        document.querySelectorAll("nav a").forEach(function (link) {
-
-            link.addEventListener("click", function () {
-
-                navigation.classList.remove("open");
-
-                menuToggle.setAttribute("aria-expanded", "false");
-
-                menuToggle.textContent = "MENU ☰";
-
-            });
-
-        });
-
-        document.getElementById("year").textContent =
-            new Date().getFullYear();
-
-    </script>
+    <script src="script.js" defer></script>
 
 </body>
 </html>

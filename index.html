@@ -6,6 +6,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- SIKKERHED: kun egne filer og Google Maps må indlæses -->
+
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src https://maps.google.com https://www.google.com; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
     <!-- SEO -->
 
     <title>Bilhotel Odense &amp; Fyn | MARTY’s Garage</title>
@@ -18,7 +23,13 @@
 
     <!-- FAVICON -->
 
-    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+    <!-- HENT FORSIDEBILLEDET TIDLIGT -->
+
+    <link rel="preload" as="image" type="image/webp" href="images/martysgarage4-1000.webp" media="(max-width: 800px)" fetchpriority="high">
+    <link rel="preload" as="image" type="image/webp" href="images/martysgarage4-1536.webp" media="(min-width: 800.02px)" fetchpriority="high">
 
     <!-- OPEN GRAPH -->
 
@@ -34,7 +45,10 @@
 
     <meta property="og:url" content="https://martysgarage.dk/">
 
-    <meta property="og:image" content="https://martysgarage.dk/images/martysgarage4.PNG">
+    <meta property="og:image" content="https://martysgarage.dk/images/martysgarage-deling.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
 
     <!-- STRUKTUREREDE VIRKSOMHEDSDATA -->
 
@@ -51,7 +65,7 @@
             "https://martysgarage.dk/images/martysgarage1.JPG",
             "https://martysgarage.dk/images/martysgarage2.JPG",
             "https://martysgarage.dk/images/martysgarage3.JPG",
-            "https://martysgarage.dk/images/martysgarage4.PNG"
+            "https://martysgarage.dk/images/martysgarage-deling.jpg"
         ],
         "description": "Eksklusivt bilhotel og opvarmet bilopbevaring i Odense for klassiske biler, veteranbiler, sportsvogne og specialbiler. Adgang 24/7/365 for lejere.",
         "telephone": "+4523401412",
@@ -96,8 +110,8 @@
                         "@type": "UnitPriceSpecification",
                         "price": "2500",
                         "priceCurrency": "DKK",
-                     "unitText": "måned",
-"valueAddedTaxIncluded": true
+                        "unitText": "måned",
+                        "valueAddedTaxIncluded": true
                     }
                 }
             ]
@@ -143,6 +157,7 @@
         img {
             display: block;
             width: 100%;
+            height: auto;
             object-fit: cover;
         }
 
@@ -314,7 +329,7 @@
                     rgba(17,18,17,0.95),
                     transparent 60%
                 ),
-                url("images/martysgarage4.PNG");
+                url("images/martysgarage4-1536.webp");
 
             background-size: cover;
             background-position: center;
@@ -682,6 +697,19 @@
             }
 
             .hero {
+                background-image:
+                    linear-gradient(
+                        90deg,
+                        rgba(0,0,0,0.72) 0%,
+                        rgba(0,0,0,0.22) 65%,
+                        rgba(0,0,0,0.05) 100%
+                    ),
+                    linear-gradient(
+                        0deg,
+                        rgba(17,18,17,0.95),
+                        transparent 60%
+                    ),
+                    url("images/martysgarage4-1000.webp");
                 min-height: 80vh;
                 padding: 70px 6% 45px;
                 background-position: 60% center;
@@ -796,7 +824,8 @@
 
         <a href="index.html" class="logo">
 
-            <img src="images/martysgaragelogo.png"
+            <img src="images/martysgaragelogo-480.webp"
+                 width="480" height="330"
                  alt="MARTY’S Garage – Bilhotel i Odense">
 
         </a>
@@ -808,7 +837,7 @@
             MENU ☰
         </button>
 
-        <nav id="navigation">
+        <nav id="navigation" aria-label="Hovedmenu">
 
             <a href="#koncept">Konceptet</a>
 
@@ -936,7 +965,10 @@
 
             </div>
 
-            <img src="images/martysgarage3.JPG"
+            <img src="images/martysgarage3-1400.webp"
+                     srcset="images/martysgarage3-800.webp 800w, images/martysgarage3-1400.webp 1400w"
+                     sizes="(max-width: 800px) 88vw, 780px"
+                     width="1620" height="1080"
                  alt="Opbevaring af Mercedes AMG sportsvogn hos MARTY’s Garage i Odense"
                  loading="lazy">
 
@@ -1003,7 +1035,10 @@
 
             <h2>Faciliteter</h2>
 
-            <img src="images/martysgarage1.JPG"
+            <img src="images/martysgarage1-1400.webp"
+                     srcset="images/martysgarage1-800.webp 800w, images/martysgarage1-1400.webp 1400w, images/martysgarage1-2048.webp 2048w"
+                     sizes="(max-width: 1400px) 88vw, 1232px"
+                     width="2048" height="1152"
                  class="full-image"
                  alt="Faciliteter og fællesskab hos MARTY’s Garage i Odense"
                  loading="lazy">
@@ -1027,11 +1062,11 @@
 
                     <h3>Indendørs pusleplads</h3>
 
-                    <p>                        
+                    <p>
                         Her er plads til at forkæle din bil.
-                        Til at give fælgene lidt ekstra kærlighed, 
+                        Til at give fælgene lidt ekstra kærlighed,
                         pudse lakken eller bare nyde en eftermiddag med en klud og en dåse voks.
-                        Her kan du pusle om din bil i tørvejr og godt lys, helt i dit eget tempo
+                        Her kan du pusle om din bil i tørvejr og godt lys, helt i dit eget tempo.
                     </p>
 
                 </div>
@@ -1058,7 +1093,10 @@
 
             <div class="container split">
 
-                <img src="images/martysgarage2.JPG"
+                <img src="images/martysgarage2-1400.webp"
+                     srcset="images/martysgarage2-800.webp 800w, images/martysgarage2-1400.webp 1400w"
+                     sizes="(max-width: 800px) 88vw, 925px"
+                     width="2048" height="1152"
                      alt="Eksklusivt bilhotel for sportsvogne og specialbiler på Fyn"
                      loading="lazy">
 
@@ -1181,7 +1219,10 @@
 
                 </div>
 
-                <img src="images/martysgarage4.PNG"
+                <img src="images/martysgarage4-1000.webp"
+                     srcset="images/martysgarage4-1000.webp 1000w, images/martysgarage4-1536.webp 1536w"
+                     sizes="(max-width: 800px) 88vw, 780px"
+                     width="1536" height="1024"
                      alt="Klassisk Corvette opbevaret hos MARTY’s Garage i Odense"
                      loading="lazy">
 
@@ -1323,7 +1364,7 @@
 
                     </p>
 
-                    <a href="mailto:info@martys.dk?subject=Forespørgsel%20om%20garageplads"
+                    <a href="mailto:info@martys.dk?subject=Foresp%C3%B8rgsel%20om%20garageplads"
                        class="button">
 
                         Book en plads
@@ -1411,7 +1452,9 @@
 
             <a href="index.html" class="logo">
 
-                <img src="images/martysgaragelogo.png"
+                <img src="images/martysgaragelogo-480.webp"
+                     width="480" height="330"
+                     loading="lazy"
                      alt="MARTY’S Garage">
 
             </a>
@@ -1496,74 +1539,13 @@
 
     <div class="copyright">
 
-        © <span id="year"></span> MARTY’s Garage ApS
+        © <span id="year">2026</span> MARTY’s Garage ApS
 
     </div>
 
     <!-- JAVASCRIPT -->
 
-    <script>
-
-        /* MOBILMENU */
-
-        const menuToggle = document.querySelector(".menu-toggle");
-        const navigation = document.querySelector("#navigation");
-
-        menuToggle.addEventListener("click", function () {
-
-            const isOpen = navigation.classList.toggle("open");
-
-            menuToggle.setAttribute("aria-expanded", isOpen);
-
-            menuToggle.textContent = isOpen ? "LUK ✕" : "MENU ☰";
-
-        });
-
-        document.querySelectorAll("nav a").forEach(function (link) {
-
-            link.addEventListener("click", function () {
-
-                navigation.classList.remove("open");
-
-                menuToggle.setAttribute("aria-expanded", "false");
-
-                menuToggle.textContent = "MENU ☰";
-
-            });
-
-        });
-
-        /* COPYRIGHT */
-
-        document.getElementById("year").textContent =
-            new Date().getFullYear();
-
-        /* GOOGLE MAPS */
-
-        document.getElementById("load-map").addEventListener("click", function () {
-
-            const mapContainer = document.getElementById("google-map");
-
-            const iframe = document.createElement("iframe");
-
-            iframe.src =
-                "https://maps.google.com/maps?q=Kildemosevej%2013%2C%205000%20Odense%20C%2C%20Danmark&z=15&output=embed";
-
-            iframe.title = "MARTY’s Garage – Kildemosevej 13, Odense C";
-
-            iframe.loading = "lazy";
-
-            iframe.referrerPolicy = "no-referrer-when-downgrade";
-
-            iframe.setAttribute("allowfullscreen", "");
-
-            mapContainer.replaceChildren(iframe);
-
-            iframe.focus();
-
-        });
-
-    </script>
+    <script src="script.js" defer></script>
 
 </body>
 </html>
